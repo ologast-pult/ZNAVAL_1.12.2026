@@ -4,6 +4,7 @@ import { Star, User, MessageSquare, Edit3, X, ChevronLeft, ChevronRight, CornerD
 import { motion, AnimatePresence } from 'motion/react';
 
 import { useTranslation } from 'react-i18next';
+import { sanitizeExternalUrl } from '../utils';
 
 interface ReviewSectionProps {
   reviews: Review[];
@@ -335,7 +336,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews, rating, o
                     <span className="absolute -right-2 -bottom-4 text-4xl font-serif opacity-10">"</span>
                   </div>
 
-                  {isAdmin && expandedReview.contractUrl && !expandedReview.isVerified && (
+                  {isAdmin && sanitizeExternalUrl(expandedReview.contractUrl) && !expandedReview.isVerified && (
                     <div className="bg-blue-50 border-2 border-blue-200 p-4 space-y-3">
                       <div className="flex items-center gap-2 text-blue-700 font-black uppercase text-[10px]">
                         <ShieldCheck size={16} /> {t('admin_panel_contract_check', 'Админ-панель: Проверка договора')}
@@ -345,7 +346,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews, rating, o
                       </p>
                       <div className="flex gap-2">
                         <a 
-                          href={expandedReview.contractUrl} 
+                          href={sanitizeExternalUrl(expandedReview.contractUrl)} 
                           target="_blank" 
                           rel="noopener noreferrer"
                           className="flex-1 bg-white border border-blue-300 text-blue-700 py-2 text-[10px] font-black uppercase text-center hover:bg-blue-100 transition-all"

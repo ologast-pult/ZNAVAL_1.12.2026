@@ -5,7 +5,35 @@ import { getDatabase } from "firebase/database";
 import { getStorage } from "firebase/storage";
 import { getAnalytics, isSupported } from "firebase/analytics";
 
-import firebaseConfig from '../../firebase-applet-config.json';
+interface FirebaseConfigShape {
+  apiKey?: string;
+  authDomain?: string;
+  projectId?: string;
+  storageBucket?: string;
+  messagingSenderId?: string;
+  appId?: string;
+  measurementId?: string;
+  firestoreDatabaseId?: string;
+}
+
+const localConfigModules = import.meta.glob('../../firebase-applet-config.json', { eager: true }) as Record<
+  string,
+  { default?: FirebaseConfigShape }
+>;
+const localFirebaseConfig: FirebaseConfigShape =
+  Object.values(localConfigModules)[0]?.default ?? {};
+
+const firebaseConfig: FirebaseConfigShape = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || localFirebaseConfig.apiKey,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || localFirebaseConfig.authDomain,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || localFirebaseConfig.projectId,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || localFirebaseConfig.storageBucket,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || localFirebaseConfig.messagingSenderId,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || localFirebaseConfig.appId,
+  measurementId: localFirebaseConfig.measurementId,
+  firestoreDatabaseId:
+    import.meta.env.VITE_FIREBASE_FIRESTORE_DATABASE_ID || localFirebaseConfig.firestoreDatabaseId,
+};
 
 /**
  * Firebase initialization
@@ -15,11 +43,15 @@ let auth: Auth | undefined;
 let db: Firestore | undefined;
 
 try {
-  // Initialize Firebase ONLY ONCE
-  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
-  auth = getAuth(app);
-  // Use firestoreDatabaseId from config if available
-  db = getFirestore(app, (firebaseConfig as any).firestoreDatabaseId);
+  if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+    // Initialize Firebase ONLY ONCE
+    app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+    auth = getAuth(app);
+    // Use firestoreDatabaseId from config if available
+    db = firebaseConfig.firestoreDatabaseId
+      ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+      : getFirestore(app);
+  }
 } catch (error) {
   console.error('Firebase initialization failed:', error);
 }

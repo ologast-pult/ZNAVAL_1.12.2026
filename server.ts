@@ -13,11 +13,12 @@ async function startServer() {
 
   // API Route for reCAPTCHA verification
   app.post("/api/verify-recaptcha", async (req, res) => {
-    const { token, action } = req.body;
-    const siteKey = "6LcH6xMtAAAAABD8J8v3JBCiSnIwSQ3A5D0I-XYq";
+    const token = typeof req.body?.token === "string" ? req.body.token.trim() : "";
+    const action = typeof req.body?.action === "string" ? req.body.action.trim() : undefined;
+    const siteKey = process.env.RECAPTCHA_SITE_KEY || "";
     const secretKey = process.env.RECAPTCHA_SECRET_KEY;
     const apiKey = process.env.RECAPTCHA_API_KEY;
-    const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || "gen-lang-client-0953909883";
+    const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || "";
 
     if (!token) {
       return res.status(400).json({ error: "Token is required" });
@@ -55,8 +56,8 @@ async function startServer() {
       }
     }
 
-    if (!apiKey) {
-      console.warn("Neither RECAPTCHA_SECRET_KEY nor RECAPTCHA_API_KEY is set. Skipping real verification.");
+    if (!apiKey || !siteKey || !projectId) {
+      console.warn("reCAPTCHA Enterprise env vars not fully configured. Skipping real verification.");
       return res.json({ 
         success: true,
         score: 0.9,
@@ -89,6 +90,46 @@ async function startServer() {
       console.error("Error verifying reCAPTCHA:", error);
       res.status(500).json({ error: "Internal server error during verification" });
     }
+  });
+
+  // Dynamic XML Sitemap & robots.txt
+  const getBaseUrl = (req: express.Request) => {
+    if (process.env.APP_URL) return process.env.APP_URL.replace(/\/+$/, "");
+    const proto = (req.headers["x-forwarded-proto"] as string)?.split(",")[0] || req.protocol || "https";
+    const host = (req.headers["x-forwarded-host"] as string)?.split(",")[0] || req.get("host") || `localhost:${PORT}`;
+    return `${proto}://${host}`;
+  };
+
+  app.get("/sitemap.xml", (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    const langs = ["cs", "ru", "en"];
+    const subPages = [
+      { path: "", changefreq: "daily", priority: "1.0" },
+      { path: "/privacy", changefreq: "monthly", priority: "0.4" },
+      { path: "/terms", changefreq: "monthly", priority: "0.4" },
+      { path: "/contacts", changefreq: "monthly", priority: "0.5" },
+      { path: "/sitemap", changefreq: "weekly", priority: "0.5" },
+    ];
+
+    const urls = langs.flatMap((lang) =>
+      subPages.map((page) => {
+        const loc = `${baseUrl}/${lang}${page.path}`;
+        const alternates = langs
+          .map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${baseUrl}/${alt}${page.path}" />`)
+          .join("\n");
+        return `  <url>\n    <loc>${loc}</loc>\n${alternates}\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority}</priority>\n  </url>`;
+      })
+    );
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
+    res.header("Content-Type", "application/xml; charset=utf-8");
+    res.send(xml);
+  });
+
+  app.get("/robots.txt", (req, res) => {
+    const baseUrl = getBaseUrl(req);
+    res.header("Content-Type", "text/plain; charset=utf-8");
+    res.send(`User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
   });
 
   // Vite middleware for development

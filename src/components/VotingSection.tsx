@@ -21,6 +21,7 @@ import { ReviewSection } from './ReviewSection';
 import RepresentativeModal from './RepresentativeModal';
 
 import { useTranslation } from 'react-i18next';
+import { sanitizeExternalUrl } from '../utils';
 
 interface VotingSectionProps {
   user: any | null;
@@ -678,11 +679,11 @@ const EstateDetail = ({
                       <span className="text-xs font-bold">{estate.landType}</span>
                     </div>
                   )}
-                  {estate.cadastreUrl && (
+                  {sanitizeExternalUrl(estate.cadastreUrl) && (
                     <div className="flex flex-col col-span-2">
                       <span className="text-[8px] font-black uppercase opacity-40 mb-1">{t('cadastre_url_label', 'Кадастр')}</span>
                       <a 
-                        href={estate.cadastreUrl} 
+                        href={sanitizeExternalUrl(estate.cadastreUrl)} 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1"
@@ -705,9 +706,9 @@ const EstateDetail = ({
               {/* Website Button */}
               <div className="flex flex-col gap-2">
                 <div className="flex gap-2">
-                  {estate.websiteUrl ? (
+                  {sanitizeExternalUrl(estate.websiteUrl) ? (
                     <a 
-                      href={estate.websiteUrl} 
+                      href={sanitizeExternalUrl(estate.websiteUrl)} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="flex-1 flex items-center justify-center gap-2 py-3 bg-black text-white font-black uppercase tracking-widest text-[10px] hover:bg-[#7a1b1b] transition-all border-2 border-black"
@@ -878,8 +879,8 @@ const EstateDetail = ({
       {activeTab === 'docs' && (
         <div className="space-y-4 animate-in fade-in duration-300">
           <h4 className="text-lg font-black uppercase border-b-2 border-black pb-2">{t('project_documents', 'Документы проекта')}</h4>
-          {estate.presentationUrl ? (
-            <a href={estate.presentationUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 border-2 border-black bg-white hover:bg-gray-50 transition-colors group">
+          {sanitizeExternalUrl(estate.presentationUrl) ? (
+            <a href={sanitizeExternalUrl(estate.presentationUrl)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-4 border-2 border-black bg-white hover:bg-gray-50 transition-colors group">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-red-600 text-white flex items-center justify-center font-black">PDF</div>
                 <div className="flex flex-col">

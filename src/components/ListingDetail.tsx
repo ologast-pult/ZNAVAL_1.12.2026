@@ -3,7 +3,7 @@ import { Listing, getTrustLevel, getTrustColor } from '../types';
 import { ProofTimeline } from './ProofTimeline';
 import { MapPin, ShieldCheck, Phone, MessageSquare, Share2, Info, CheckCircle2, AlertTriangle, ChevronLeft, ChevronRight, Star, User, Calendar, ArrowUpDown, X, CornerDownRight, UserCheck, Edit3, Building2, Home } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { formatPrice } from '../utils';
+import { formatPrice, sanitizeExternalUrl } from '../utils';
 import { ReviewSection } from './ReviewSection';
 import RepresentativeModal from './RepresentativeModal';
 import { useTranslation } from 'react-i18next';
@@ -499,11 +499,11 @@ export const ListingDetail: React.FC<ListingDetailProps> = ({
                       </span>
                     </div>
                   )}
-                  {listing.cadastreUrl && (
+                  {sanitizeExternalUrl(listing.cadastreUrl) && (
                     <div className="flex flex-col col-span-2">
                       <span className="text-[8px] font-black uppercase opacity-40 mb-1">{t('cadastre', 'Кадастр')}</span>
                       <a 
-                        href={listing.cadastreUrl} 
+                        href={sanitizeExternalUrl(listing.cadastreUrl)} 
                         target="_blank" 
                         rel="noopener noreferrer"
                         className="text-xs font-bold text-blue-600 hover:underline flex items-center gap-1"
@@ -514,7 +514,7 @@ export const ListingDetail: React.FC<ListingDetailProps> = ({
                   )}
                 </div>
 
-                {listing.presentationUrl && (
+                {sanitizeExternalUrl(listing.presentationUrl) && (
                   <div className="border-2 border-dashed border-red-800 bg-red-50/50 p-3 mt-4 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <div className="bg-red-800 text-white px-1.5 py-0.5 text-[8px] font-black uppercase rounded">PDF</div>
@@ -524,7 +524,7 @@ export const ListingDetail: React.FC<ListingDetailProps> = ({
                       </div>
                     </div>
                     <a 
-                      href={listing.presentationUrl} 
+                      href={sanitizeExternalUrl(listing.presentationUrl)} 
                       target="_blank" 
                       rel="noopener noreferrer"
                       className="text-[9px] font-black uppercase bg-black text-white hover:bg-red-800 py-1.5 px-3 border border-black transition-all"

@@ -2,9 +2,8 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Set CORS headers
-  res.setHeader("Access-Control-Allow-Credentials", "true");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS,PATCH,DELETE,POST,PUT");
+  res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS");
   res.setHeader(
     "Access-Control-Allow-Headers",
     "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version"
@@ -18,11 +17,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { token, action } = req.body;
-  const siteKey = "6LcH6xMtAAAAABD8J8v3JBCiSnIwSQ3A5D0I-XYq";
+  const token = typeof req.body?.token === "string" ? req.body.token.trim() : "";
+  const action = typeof req.body?.action === "string" ? req.body.action.trim() : undefined;
+  const siteKey = process.env.RECAPTCHA_SITE_KEY || "";
   const secretKey = process.env.RECAPTCHA_SECRET_KEY;
   const apiKey = process.env.RECAPTCHA_API_KEY;
-  const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || "gen-lang-client-0953909883";
+  const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID || "";
 
   if (!token) {
     return res.status(400).json({ error: "Token is required" });
@@ -58,8 +58,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
   }
 
-  if (!apiKey) {
-    console.warn("Neither RECAPTCHA_SECRET_KEY nor RECAPTCHA_API_KEY is set. Skipping real verification.");
+  if (!apiKey || !siteKey || !projectId) {
+    console.warn("reCAPTCHA Enterprise env vars not fully configured. Skipping real verification.");
     return res.status(200).json({ 
       success: true,
       score: 0.9,

@@ -89,3 +89,19 @@ export const formatAuthErrorMessage = (error: any, lang: string = 'ru'): string 
 
   return cleanMsg || (isEn ? 'Authentication error' : isCs ? 'Chyba ověření' : 'Ошибка авторизации');
 };
+
+export const sanitizeExternalUrl = (url?: string | null): string | undefined => {
+  if (!url || typeof url !== 'string') return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.href;
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
+};
+

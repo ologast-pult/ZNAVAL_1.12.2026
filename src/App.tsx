@@ -91,6 +91,7 @@ import { Routes, Route, Link, NavLink, useNavigate, useParams, useLocation, useS
 import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { TermsOfUse } from './components/TermsOfUse';
 import { Contacts } from './components/Contacts';
+import { Sitemap } from './components/Sitemap';
 import { NotFoundPage } from './components/NotFoundPage';
 import { ListingDetailPage } from './components/ListingDetailPage';
 
@@ -1478,6 +1479,7 @@ function AppContent() {
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfUse />} />
           <Route path="/contacts" element={<Contacts />} />
+          <Route path="/sitemap" element={<Sitemap />} />
           <Route path="/" element={
             <>
           {/* Sub-header / Filters */}
@@ -1957,6 +1959,12 @@ function AppContent() {
                 className="text-[10px] font-bold uppercase hover:text-[#7a1b1b] transition-all"
               >
                 {t('contacts', 'Контакты')}
+              </Link>
+              <Link 
+                to={`/${i18n.language}/sitemap`}
+                className="text-[10px] font-bold uppercase hover:text-[#7a1b1b] transition-all"
+              >
+                {t('sitemap', 'Карта сайта')}
               </Link>
             </div>
           </div>

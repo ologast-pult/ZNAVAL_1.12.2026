@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://znaval.com/cs</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://znaval.com/cs" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://znaval.com/ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://znaval.com/en" />
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/ru</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://znaval.com/cs" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://znaval.com/ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://znaval.com/en" />
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/en</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://znaval.com/cs" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://znaval.com/ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://znaval.com/en" />
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/cs/privacy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/ru/privacy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/en/privacy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/cs/terms</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/ru/terms</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/en/terms</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/cs/contacts</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/ru/contacts</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/en/contacts</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/cs/sitemap</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/ru/sitemap</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://znaval.com/en/sitemap</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

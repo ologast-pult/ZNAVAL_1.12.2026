@@ -1,4 +1,5 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
       "source": "/sitemap.xml",
@@ -21,7 +22,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!sitemap\\.xml$|robots\\.txt$|api/|assets/).*)",
       "destination": "/index.html"
     }
   ]

@@ -92,44 +92,25 @@ async function startServer() {
     }
   });
 
-  // Dynamic XML Sitemap & robots.txt
-  const getBaseUrl = (req: express.Request) => {
-    if (process.env.APP_URL) return process.env.APP_URL.replace(/\/+$/, "");
-    const proto = (req.headers["x-forwarded-proto"] as string)?.split(",")[0] || req.protocol || "https";
-    const host = (req.headers["x-forwarded-host"] as string)?.split(",")[0] || req.get("host") || `localhost:${PORT}`;
-    return `${proto}://${host}`;
-  };
-
-  app.get("/sitemap.xml", (req, res) => {
-    const baseUrl = getBaseUrl(req);
-    const langs = ["cs", "ru", "en"];
-    const subPages = [
-      { path: "", changefreq: "daily", priority: "1.0" },
-      { path: "/privacy", changefreq: "monthly", priority: "0.4" },
-      { path: "/terms", changefreq: "monthly", priority: "0.4" },
-      { path: "/contacts", changefreq: "monthly", priority: "0.5" },
-      { path: "/sitemap", changefreq: "weekly", priority: "0.5" },
-    ];
-
-    const urls = langs.flatMap((lang) =>
-      subPages.map((page) => {
-        const loc = `${baseUrl}/${lang}${page.path}`;
-        const alternates = langs
-          .map((alt) => `    <xhtml:link rel="alternate" hreflang="${alt}" href="${baseUrl}/${alt}${page.path}" />`)
-          .join("\n");
-        return `  <url>\n    <loc>${loc}</loc>\n${alternates}\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority}</priority>\n  </url>`;
-      })
-    );
-
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
+  // Serve static sitemap.xml and robots.txt with explicit MIME types
+  app.get("/sitemap.xml", (_req, res) => {
     res.header("Content-Type", "application/xml; charset=utf-8");
-    res.send(xml);
+    const filePath = path.join(
+      process.cwd(),
+      process.env.NODE_ENV === "production" ? "dist" : "public",
+      "sitemap.xml"
+    );
+    res.sendFile(filePath);
   });
 
-  app.get("/robots.txt", (req, res) => {
-    const baseUrl = getBaseUrl(req);
+  app.get("/robots.txt", (_req, res) => {
     res.header("Content-Type", "text/plain; charset=utf-8");
-    res.send(`User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
+    const filePath = path.join(
+      process.cwd(),
+      process.env.NODE_ENV === "production" ? "dist" : "public",
+      "robots.txt"
+    );
+    res.sendFile(filePath);
   });
 
   // Vite middleware for development

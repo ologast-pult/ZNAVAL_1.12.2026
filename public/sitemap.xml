@@ -1,123 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.znaval.com/cs</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en" />
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/ru</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en" />
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/en</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en" />
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/cs/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/privacy" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/privacy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/privacy" />
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/ru/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/privacy" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/privacy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/privacy" />
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/en/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/privacy" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/privacy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/privacy" />
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/cs/terms</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/terms" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/terms" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/terms" />
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/ru/terms</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/terms" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/terms" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/terms" />
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/en/terms</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/terms" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/terms" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/terms" />
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/cs/contacts</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/contacts" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/contacts" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/contacts" />
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/ru/contacts</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/contacts" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/contacts" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/contacts" />
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/en/contacts</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/contacts" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/contacts" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/contacts" />
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/cs/sitemap</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/sitemap" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/sitemap" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/sitemap" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/ru/sitemap</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/sitemap" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/sitemap" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/sitemap" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.znaval.com/en/sitemap</loc>
-    <xhtml:link rel="alternate" hreflang="cs" href="https://www.znaval.com/cs/sitemap" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://www.znaval.com/ru/sitemap" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.znaval.com/en/sitemap" />
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
